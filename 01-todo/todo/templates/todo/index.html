@@ -1,0 +1,26 @@
+{% extends 'todo/base.html' %}
+
+{% block content %}
+<h1>Reminders</h1>
+
+<div class="task-list" id="taskList">
+    {% for task in tasks %}
+    <div class="task-item" data-id="{{ task.id }}">
+        <div class="checkbox {% if task.completed %}checked{% endif %}" onclick="toggleTask({{ task.id }})"></div>
+        <div class="task-content {% if task.completed %}completed{% endif %}">
+            {{ task.title }}
+        </div>
+        <button class="delete-btn" onclick="deleteTask({{ task.id }})">Delete</button>
+    </div>
+    {% empty %}
+    <div class="task-item" id="emptyState" style="justify-content: center; color: var(--apple-gray);">
+        No reminders yet
+    </div>
+    {% endfor %}
+</div>
+
+<div class="add-task-form">
+    <input type="text" id="newTaskInput" placeholder="New Reminder" onkeypress="handleKeyPress(event)">
+    <button onclick="addTask()">Add</button>
+</div>
+{% endblock %}

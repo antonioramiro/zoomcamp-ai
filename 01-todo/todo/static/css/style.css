@@ -1,0 +1,159 @@
+:root {
+    --apple-blue: #007AFF;
+    --apple-gray: #8E8E93;
+    --apple-bg: #F2F2F7;
+    --card-bg: rgba(255, 255, 255, 0.8);
+    --text-primary: #000000;
+    --text-secondary: #3C3C43;
+    --border-radius: 12px;
+    --shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.1), 0 2px 4px -1px rgba(0, 0, 0, 0.06);
+    --blur: blur(20px);
+}
+
+* {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+    font-family: -apple-system, BlinkMacSystemFont, "Inter", "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+}
+
+body {
+    background-color: var(--apple-bg);
+    color: var(--text-primary);
+    min-height: 100vh;
+    display: flex;
+    justify-content: center;
+    padding-top: 50px;
+}
+
+.app-container {
+    width: 100%;
+    max-width: 600px;
+    padding: 20px;
+}
+
+h1 {
+    font-size: 34px;
+    font-weight: 700;
+    margin-bottom: 20px;
+    color: var(--apple-blue);
+}
+
+.task-list {
+    background: var(--card-bg);
+    backdrop-filter: var(--blur);
+    -webkit-backdrop-filter: var(--blur);
+    border-radius: var(--border-radius);
+    box-shadow: var(--shadow);
+    overflow: hidden;
+}
+
+.task-item {
+    display: flex;
+    align-items: center;
+    padding: 16px;
+    border-bottom: 1px solid rgba(60, 60, 67, 0.1);
+    transition: background-color 0.2s;
+}
+
+.task-item:last-child {
+    border-bottom: none;
+}
+
+.task-item:hover {
+    background-color: rgba(255, 255, 255, 0.5);
+}
+
+.checkbox {
+    width: 22px;
+    height: 22px;
+    border-radius: 50%;
+    border: 2px solid var(--apple-gray);
+    margin-right: 15px;
+    cursor: pointer;
+    position: relative;
+    transition: all 0.2s;
+}
+
+.checkbox.checked {
+    background-color: var(--apple-blue);
+    border-color: var(--apple-blue);
+}
+
+.checkbox.checked::after {
+    content: '';
+    position: absolute;
+    top: 5px;
+    left: 4px;
+    width: 10px;
+    height: 5px;
+    border-left: 2px solid white;
+    border-bottom: 2px solid white;
+    transform: rotate(-45deg);
+}
+
+.task-content {
+    flex-grow: 1;
+    font-size: 17px;
+}
+
+.task-content.completed {
+    color: var(--apple-gray);
+    text-decoration: line-through;
+}
+
+.add-task-form {
+    margin-top: 20px;
+    display: flex;
+    gap: 10px;
+}
+
+input[type="text"] {
+    flex-grow: 1;
+    padding: 12px 16px;
+    border: none;
+    border-radius: var(--border-radius);
+    background: white;
+    font-size: 17px;
+    box-shadow: var(--shadow);
+}
+
+input[type="text"]:focus {
+    outline: 2px solid var(--apple-blue);
+}
+
+button {
+    background-color: var(--apple-blue);
+    color: white;
+    border: none;
+    padding: 12px 20px;
+    border-radius: var(--border-radius);
+    font-size: 17px;
+    font-weight: 600;
+    cursor: pointer;
+    transition: opacity 0.2s;
+    box-shadow: var(--shadow);
+}
+
+button:hover {
+    opacity: 0.9;
+}
+
+.delete-btn {
+    background: transparent;
+    color: #FF3B30;
+    border: none;
+    box-shadow: none;
+    padding: 5px 10px;
+    font-size: 14px;
+    opacity: 0;
+    transition: opacity 0.2s;
+}
+
+.task-item:hover .delete-btn {
+    opacity: 1;
+}
+
+.delete-btn:hover {
+    background: rgba(255, 59, 48, 0.1);
+}
